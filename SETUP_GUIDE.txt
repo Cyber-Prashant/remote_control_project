@@ -1,0 +1,470 @@
+╔════════════════════════════════════════════════════════════════════╗
+║  🔒 REMOTE DEVICE CONTROL - COMPLETE SETUP GUIDE                  ║
+║  Ethical Lab Testing Only • Authorized Devices Only               ║
+╚════════════════════════════════════════════════════════════════════╝
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎯 PART 1: BACKEND SERVER SETUP (5 minutes)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 1: Install Node.js
+─────────────────────
+• Download from: https://nodejs.org/ (LTS version)
+• Install it
+• Verify: Open terminal/cmd and run:
+  
+  node --version
+  npm --version
+
+STEP 2: Create Project Folder
+──────────────────────────────
+Windows:
+  cd Desktop
+  mkdir remote-control-server
+  cd remote-control-server
+
+Mac/Linux:
+  mkdir ~/remote-control-server
+  cd ~/remote-control-server
+
+STEP 3: Initialize Node Project
+──────────────────────────────────
+Run in the terminal:
+  
+  npm init -y
+
+This creates package.json
+
+STEP 4: Install Dependencies
+──────────────────────────────
+Copy the package.json content provided and replace your package.json, then run:
+
+  npm install
+
+This installs:
+  ✓ Express (web server)
+  ✓ CORS (allow requests from other origins)
+  ✓ Body-parser (parse JSON requests)
+
+STEP 5: Create Folders & Files
+──────────────────────────────────
+In your project folder, create:
+
+  mkdir public
+
+Copy these files:
+  • remote-control-server.js (in project root)
+  • public/index.html (web dashboard)
+
+Your folder structure should look like:
+  
+  remote-control-server/
+  ├── node_modules/
+  ├── public/
+  │   └── index.html
+  ├── package.json
+  └── remote-control-server.js
+
+STEP 6: Start Server
+────────────────────
+In terminal, run:
+
+  npm start
+
+You should see:
+  ╔════════════════════════════════════════════╗
+  ║   🔒 Remote Control C2 Server Started      ║
+  ║   📍 http://localhost:3000                 ║
+  ║   🌐 Dashboard: http://localhost:3000/    ║
+  ╚════════════════════════════════════════════╝
+
+✅ SERVER IS NOW RUNNING!
+
+STEP 7: Open Dashboard
+──────────────────────
+Open your browser and go to:
+  
+  http://localhost:3000
+
+You should see a purple dashboard with:
+  • Connected Devices section (empty for now)
+  • Send Command section
+  • Execution Logs section
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 PART 2: ANDROID APP SETUP (20 minutes)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ IMPORTANT: You need to have Android Studio installed!
+
+STEP 1: Get Your Computer's IP Address
+──────────────────────────────────────
+This is needed so your Android device can connect to the server.
+
+Windows:
+  • Open Command Prompt
+  • Type: ipconfig
+  • Look for "IPv4 Address" under your network
+  • Example: 192.168.1.100
+
+Mac/Linux:
+  • Open Terminal
+  • Type: ifconfig
+  • Look for "inet 192.168.x.x"
+  • Example: 192.168.1.100
+
+Write down your IP: ________________________
+
+STEP 2: Create New Android Project
+──────────────────────────────────
+• Open Android Studio
+• Click "New Project"
+• Choose "Empty Compose Activity"
+• Name: "RemoteControl"
+• Package: "com.cybercore.remotecontrol"
+• Language: Kotlin
+• Min SDK: API 28 (or higher)
+• Click Create
+
+STEP 3: Update build.gradle (Project Level)
+────────────────────────────────────────────
+Replace the entire build.gradle.kts file with the one provided above.
+
+STEP 4: Create Package Structure
+──────────────────────────────────
+In Android Studio:
+  
+  Right-click on: com.cybercore.remotecontrol
+  → New → Package
+  
+Create these packages:
+  • com.cybercore.remotecontrol.service
+  • com.cybercore.remotecontrol.receiver
+  • com.cybercore.remotecontrol.utils
+
+STEP 5: Create Kotlin Files
+───────────────────────────
+In each package, create the files from above:
+
+com.cybercore.remotecontrol:
+  ✓ MainActivity.kt (copy from part 3)
+
+com.cybercore.remotecontrol.service:
+  ✓ CommandListenerService.kt (copy from part 4)
+  ✓ Command.kt & CommandResult.kt (data classes from part 4)
+
+com.cybercore.remotecontrol.utils:
+  ✓ ApiClient.kt (copy from part 5, BUT CHANGE IP!)
+
+com.cybercore.remotecontrol.receiver:
+  ✓ DeviceAdminReceiver.kt (copy from part 6)
+
+STEP 6: ⚠️ CRITICAL - UPDATE SERVER IP
+──────────────────────────────────────
+Open ApiClient.kt and find this line:
+
+  private const val BASE_URL = "http://192.168.X.X:3000/api"
+
+Replace "192.168.X.X" with YOUR COMPUTER'S IP from STEP 1!
+
+Example:
+  private const val BASE_URL = "http://192.168.1.100:3000/api"
+
+STEP 7: Create XML Files
+────────────────────────
+In res/xml/ folder:
+  ✓ Create device_admin_policy.xml (copy from part 7)
+
+In res/values/:
+  ✓ Update strings.xml (copy from part 8)
+
+STEP 8: Update AndroidManifest.xml
+──────────────────────────────────
+Replace the entire AndroidManifest.xml with the one from part 2.
+
+STEP 9: Sync & Build
+────────────────────
+• Click: File → Sync Now
+• Wait for sync to complete
+• Click: Build → Make Project
+• Wait for build to finish
+
+If you see green checkmarks ✓, you're good!
+If you see errors ✗, check that all files are in correct packages.
+
+STEP 10: Run on Device or Emulator
+──────────────────────────────────
+Connect your Android device (or open emulator):
+
+• Click Run (▶️ button) in Android Studio
+• Select your device
+• Click OK
+• Wait for app to install and run
+
+You should see the app with:
+  • "🔒 Remote Control Client" title
+  • Device status showing your device info
+  • Green "✅ Device Registered!" message
+
+If you see RED error, check:
+  ✓ Server is still running
+  ✓ IP address is correct
+  ✓ Device is connected to same network as computer
+  ✓ Firewall isn't blocking port 3000
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🚀 PART 3: TESTING IT END-TO-END
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 1: Check Device Connected
+──────────────────────────────
+• Open browser: http://localhost:3000
+• Dashboard should show your device in "Connected Devices"
+• Status should be "🟢 Online"
+
+STEP 2: Test "List All Apps" Command
+──────────────────────────────────────
+• In dashboard, select your device
+• Action: "📋 List All Apps"
+• Click "📤 Send Command"
+• Wait 5-10 seconds
+• You should see your installed apps in the result
+
+STEP 3: Test "Get Device Info" Command
+───────────────────────────────────────
+• Select your device
+• Action: "ℹ️ Get Device Info"
+• Send Command
+• Result shows device name, Android version, etc.
+
+STEP 4: Test "Lock Device" Command
+───────────────────────────────────
+⚠️ ONLY TEST IF WILLING TO UNLOCK MANUALLY!
+
+To enable lock:
+  1. On Android device, go to Settings
+  2. Search "Device Admin Apps" or "Device Administration"
+  3. Check "Remote Control" app
+  4. Allow admin access
+
+To enable App Usage Logging:
+  1. On Android device, go to Settings
+  2. Search "Usage Access" or "Apps with Usage Access"
+  3. Find "Remote Control" and toggle it ON.
+  4. Once enabled, the dashboard will log whenever a new app is opened!
+
+Then in dashboard:
+  • Select your device
+  • Action: "🔒 Lock Device"
+  • Send Command
+  • Your device WILL lock! (You'll need PIN/pattern to unlock)
+
+STEP 5: Test "Uninstall App" Command
+──────────────────────────────────────
+⚠️ ONLY UNINSTALL TEST/DEMO APPS!
+
+• Select your device
+• Action: "❌ Uninstall App"
+• Package Name: "com.example.app" (replace with a test app)
+• Send Command
+• Uninstall dialog appears on device
+
+✅ All tests passed? YOU'RE DONE! 🎉
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔍 TROUBLESHOOTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+❌ Device shows "🔴 Offline" in dashboard
+   → Check: Is the Android app still running?
+   → Check: Is device connected to same WiFi?
+   → Check: Is the server IP correct in ApiClient.kt?
+
+❌ "Error sending command"
+   → Server not running? Open terminal and:
+     npm start
+   → Check internet connection
+
+❌ Android app shows "Registration Failed"
+   → IP address wrong? Verify and rebuild
+   → Server down? Restart with: npm start
+   → Device can't reach server? Check firewall
+
+❌ Command executes but no result
+   → Device needs more time? Wait 10 seconds
+   → App in background? Bring to foreground
+   → Check Android logs in Android Studio
+
+❌ Can't uninstall system apps
+   → NORMAL BEHAVIOR! You can only uninstall user apps
+   → Try uninstalling an app you installed yourself
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔐 SECURITY BEST PRACTICES (IMPORTANT!)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ DO:
+  ✓ Only run on YOUR OWN device
+  ✓ Only run on LOCAL network (not internet)
+  ✓ Log all commands executed
+  ✓ Test in controlled lab environment
+  ✓ Get written authorization before testing
+
+❌ DON'T:
+  ✗ Use on someone else's device without permission
+  ✗ Deploy to public internet
+  ✗ Hide the app or notifications
+  ✗ Use to spy on others
+  ✗ Uninstall critical system apps
+
+📋 AUDIT CHECKLIST:
+  □ Only authorized device
+  □ Lab environment verified
+  □ Commands logged
+  □ User notifications active
+  □ Kill switch tested
+  □ Written approval obtained
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📚 WHAT'S HAPPENING UNDER THE HOOD?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1️⃣ REGISTRATION (First Time)
+   ├─ Android app sends: Device ID, Name, OS Version
+   ├─ Server stores in memory
+   └─ App gets unique token
+
+2️⃣ POLLING (Every 5 Seconds)
+   ├─ App asks: "Any commands for me?"
+   ├─ Server checks queue
+   ├─ If command exists, sends it
+   └─ App removes command from queue
+
+3️⃣ EXECUTION (When Command Received)
+   ├─ App parses command
+   ├─ Executes action (uninstall, lock, etc)
+   ├─ Captures result/error
+   └─ Reports back to server
+
+4️⃣ RESULT DISPLAY (Dashboard)
+   ├─ Dashboard asks: "Is command done?"
+   ├─ Server sends status
+   ├─ Dashboard shows result to you
+   └─ Logs action for audit
+
+Flow Diagram:
+
+┌─────────────────┐
+│   Dashboard     │
+│ (Browser on PC) │
+└────────┬────────┘
+         │ "Execute: Uninstall com.xxx"
+         │
+┌────────▼────────────────┐
+│   Node.js Server        │
+│ (Runs on your PC)       │
+│ port 3000               │
+└────────┬────────────────┘
+         │ "Here's a command for you"
+         │
+┌────────▼────────────────┐
+│   Android App           │
+│ (Running on device)     │
+│ Polls every 5 seconds   │
+└────────┬────────────────┘
+         │ "Command executed! Result: success"
+         │
+┌────────▼────────────────┐
+│   Server saves result   │
+│ Dashboard shows to user │
+└─────────────────────────┘
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🛡️ PART 4: SECURITY & REMOTE ACCESS (ADVANCED)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 1: Understanding Auth Keys
+──────────────────────────────
+The system now uses two keys for security:
+• ADMIN_API_KEY (Dashboard): `secret-admin-key-123`
+• DEVICE_API_KEY (App): `device-auth-key-456`
+
+To change these, edit `remote-control-server.js`.
+
+STEP 2: Remote Access (Using your ngrok URL)
+──────────────────────────────────────────────
+Your pre-configured ngrok URL is:
+`https://unethnologic-superzealously-giavanna.ngrok-free.dev`
+
+I have already updated `ApiClient.kt` to use this URL.
+
+To start the tunnel on your computer:
+1. Open terminal in the project folder.
+2. Run: `ngrok http --domain=unethnologic-superzealously-giavanna.ngrok-free.dev 3000`
+
+Now your Android app will be able to connect to your server from ANYWHERE in the world!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📦 PART 5: BUILDING THE APK FOR INSTALLATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Once you've configured your `BASE_URL`, you can generate the APK:
+
+1. In Android Studio, go to: **Build > Build Bundle(s) / APK(s) > Build APK(s)**
+2. Wait for the notification at the bottom right.
+3. Click **"locate"** to find `app-debug.apk`.
+4. Transfer this file to any Android device and install it!
+
+⚠️ NOTE: You may need to enable "Install from Unknown Sources" on the device.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🚀 NEW FEATURES IN THIS VERSION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✓ **Autostart on Boot**: The app now automatically starts its monitoring service as soon as the phone is turned on. No manual launch required after a restart!
+✓ **Uninstall Protection**: By activating the "Device Admin" permission, the app becomes much harder to remove. Android prevents uninstallation as long as the Admin is active.
+✓ **Admin Alerts**: If someone tries to deactivate the protection, an alert is instantly sent to your web dashboard logs.
+✓ **Persistent Tokens**: Devices stay identified even if the server restarts.
+✓ **Secure Auth**: Commands are rejected without valid API keys.
+✓ **Remote Password**: Change/Set the lockscreen password.
+✓ **Event Logging**: Screen on/off, power status, and app usage are logged to the C2.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+❓ FREQUENTLY ASKED QUESTIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Q: Can I run this on a remote server?
+A: Yes, but only with proper authentication/encryption for authorized lab.
+
+Q: Can I control multiple devices?
+A: Yes! Dashboard shows all connected devices. Each polls independently.
+
+Q: What if I want persistence (database)?
+A: Add MongoDB or SQLite instead of in-memory storage.
+
+Q: Can I make the app hidden?
+A: You CAN, but you SHOULDN'T ethically. Transparency is required.
+
+Q: How do I uninstall the app?
+A: On Android: Settings → Apps → Remote Control → Uninstall
+
+Q: Can I transfer files?
+A: Current setup doesn't support it. Use separate file server.
+
+Q: What's the latency?
+A: ~5-10 seconds (polling every 5 seconds). Use WebSockets to reduce.
+
+Q: Is this production-ready?
+A: NO - it's for lab/learning. Add security for production.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎉 YOU'RE ALL SET! Good luck with your lab testing! 🔒
+Contact: PrashantCyberCore
+
+Remember: 
+  ✅ ETHICAL USE ONLY
+  ✅ AUTHORIZED DEVICES ONLY  
+  ✅ LAB ENVIRONMENT ONLY
+  ✅ FULL TRANSPARENCY REQUIRED
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

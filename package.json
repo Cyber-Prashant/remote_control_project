@@ -1,0 +1,21 @@
+{
+  "name": "remote-control-server",
+  "version": "1.0.0",
+  "description": "Remote device control server for lab testing",
+  "main": "remote-control-server.js",
+  "scripts": {
+    "start": "node remote-control-server.js",
+    "dev": "nodemon remote-control-server.js"
+  },
+  "keywords": ["remote-control", "android", "lab"],
+  "author": "PrashantCyberCore",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "body-parser": "^1.20.2"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.22"
+  }
+}
